@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mateusz Smoszna — Візитка</title>
+  <meta name="description" content="Сайт-візитка: послуги, портфоліо, контакти." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.12);
+      --accent: #7c5cff;
+      --accent2:#22c55e;
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,.30), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(34,197,94,.18), transparent 55%),
+        radial-gradient(800px 500px at 60% 90%, rgba(59,130,246,.18), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:980px; margin:0 auto; padding:28px 16px 60px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:18px;
+    }
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(34,197,94,.7));
+      box-shadow: var(--shadow);
+    }
+    .brand b{display:block; line-height:1.05}
+    .brand small{color:var(--muted)}
+    .nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:8px 12px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(255,255,255,.04);
+      transition:.2s transform, .2s background;
+    }
+    .pill:hover{transform: translateY(-1px); background: rgba(255,255,255,.07)}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns: 1fr; }
+    }
+    .card{
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      backdrop-filter: blur(10px);
+    }
+    .hero h1{
+      margin:0 0 8px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      letter-spacing:-.02em;
+    }
+    .role{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+    .tag{
+      font-size:13px;
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .lead{color:var(--muted); line-height:1.6; margin: 0 0 16px}
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      transition:.2s transform, .2s background, .2s border;
+      font-weight:600;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+      border-color: rgba(124,92,255,.65);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.65))}
+    .btn.good{
+      background: linear-gradient(135deg, rgba(34,197,94,.92), rgba(34,197,94,.45));
+      border-color: rgba(34,197,94,.65);
+    }
+    .btn.good:hover{background: linear-gradient(135deg, rgba(34,197,94,1), rgba(34,197,94,.55))}
+    .profile{
+      display:flex; gap:14px; align-items:center;
+    }
+    .avatar{
+      width:74px; height:74px; border-radius:20px;
+      border:1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 50%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      overflow:hidden;
+      display:grid; place-items:center;
+      font-weight:800;
+      letter-spacing:.04em;
+      color: rgba(255,255,255,.85);
+    }
+    .meta small{color:var(--muted); display:block}
+    .meta b{font-size:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+    .mini h3{margin:0 0 6px; font-size:16px}
+    .mini p{margin:0; color:var(--muted); line-height:1.55}
+    .section{margin-top:16px}
+    .section h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:.01em;
+    }
+    .list{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 860px){
+      .list{grid-template-columns:1fr}
+    }
+    .item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(255,255,255,.04);
+    }
+    .item b{display:block; margin-bottom:4px}
+    .item span{color:var(--muted); line-height:1.5}
+    .footer{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:space-between; align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .copy{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      cursor:pointer;
+      user-select:none;
+    }
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform: translateX(-50%);
+      background: rgba(20,20,30,.92);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.88);
+      padding:10px 12px; border-radius:12px;
+      box-shadow: var(--shadow);
+      opacity:0; pointer-events:none;
+      transition:.25s opacity, .25s transform;
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-3px);}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>Ім’я Прізвище</b>
+          <small>Професія / Ніша</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="pill" href="#about">Про мене</a>
+        <a class="pill" href="#services">Послуги</a>
+        <a class="pill" href="#work">Портфоліо</a>
+        <a class="pill" href="#contacts">Контакти</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <section class="card">
+        <h1>Роблю результат: <span style="color:rgba(255,255,255,.95)">коротко, якісно, в строк</span>.</h1>
+        <div class="role">
+          <span class="tag">📍 Berlin / Remote</span>
+          <span class="tag">⚡ Відповідаю швидко</span>
+          <span class="tag">✅ Договір / чек</span>
+        </div>
+        <p class="lead">
+          Тут 2–3 речення про тебе: кому допомагаєш, яку проблему вирішуєш, чим відрізняєшся.
+          Наприклад: “Допомагаю бізнесам зробити сайт-візитку / налаштувати рекламу / дизайн, щоб приходили клієнти”.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="tel:+380000000000">📞 Подзвонити</a>
+          <a class="btn good" href="https://t.me/username" target="_blank" rel="noopener">💬 Telegram</a>
+          <a class="btn" href="mailto:mail@example.com">✉️ Email</a>
+          <button class="btn" id="copyBtn" type="button">📋 Скопіювати контакти</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="profile">
+          <div class="avatar" title="Можна замінити на фото">IP</div>
+          <div class="meta">
+            <b>Ім’я Прізвище</b>
+            <small>@username • mail@example.com</small>
+            <small>Працюю: Пн–Сб, 10:00–19:00</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="mini">
+            <h3>5+ років</h3>
+            <p>досвіду в ніші</p>
+          </div>
+          <div class="mini">
+            <h3>50+ проєктів</h3>
+            <p>виконано</p>
+          </div>
+          <div class="mini">
+            <h3>4.9/5</h3>
+            <p>відгуки клієнтів</p>
+          </div>
+        </div>
+
+        <div class="section" id="about">
+          <h2>Про мене</h2>
+          <div class="item">
+            <span>
+              Короткий опис: чим займаєшся, як працюєш, кому підходиш.
+              Можна додати 1–2 факти або підхід.
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card section" id="services">
+      <h2>Послуги</h2>
+      <div class="list">
+        <div class="item">
+          <b>Послуга №1</b>
+          <span>Що входить + орієнтовний термін (наприклад: 1–2 дні).</span>
+        </div>
+        <div class="item">
+          <b>Послуга №2</b>
+          <span>Що входить + результат для клієнта.</span>
+        </div>
+        <div class="item">
+          <b>Послуга №3</b>
+          <span>Для кого, формат співпраці, що отримає клієнт.</span>
+        </div>
+        <div class="item">
+          <b>Пакет “Під ключ”</b>
+          <span>Повний цикл: від ідеї до готового результату.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section" id="work">
+      <h2>Портфоліо</h2>
+      <div class="list">
+        <a class="item" href="#" target="_blank" rel="noopener">
+          <b>Проєкт 1 — Назва</b>
+          <span>1 рядок: що зроблено + результат (клієнти/продажі/швидкість/дизайн).</span>
+        </a>
+        <a class="item" href="#" target="_blank" rel="noopener">
+          <b>Проєкт 2 — Назва</b>
+          <span>1 рядок: задача → рішення → результат.</span>
+        </a>
+        <a class="item" href="#" target="_blank" rel="noopener">
+          <b>Проєкт 3 — Назва</b>
+          <span>Коротко, щоб було зрозуміло за 5 секунд.</span>
+        </a>
+        <div class="item">
+          <b>Відгуки</b>
+          <span>Можеш вставити 1–2 цитати клієнтів або посилання.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section" id="contacts">
+      <h2>Контакти</h2>
+      <div class="list">
+        <div class="item">
+          <b>Телефон</b>
+          <span><a href="tel:+380000000000">+38 (000) 000-00-00</a></span>
+        </div>
+        <div class="item">
+          <b>Telegram</b>
+          <span><a href="https://t.me/username" target="_blank" rel="noopener">@username</a></span>
+        </div>
+        <div class="item">
+          <b>Email</b>
+          <span><a href="mailto:mail@example.com">mail@example.com</a></span>
+        </div>
+        <div class="item">
+          <b>Місто</b>
+          <span>Berlin / Remote</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>© <span id="year"></span> Ім’я Прізвище</div>
+        <div class="copy" id="copyBtn2">📋 Скопіювати vCard-текст</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Скопійовано ✅</div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const showToast = (msg) => {
+      toast.textContent = msg || 'Скопійовано ✅';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1400);
+    };
+
+    const contactText =
+`Контакти:
+Тел: +38 (000) 000-00-00
+Telegram: https://t.me/username
+Email: mail@example.com`;
+
+    async function copy(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast('Скопійовано ✅');
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Скопійовано ✅');
+      }
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', () => copy(contactText));
+    document.getElementById('copyBtn2').addEventListener('click', () => copy(contactText));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
